@@ -307,7 +307,7 @@ data_type_date
      ->  (%word {% anyKw('timestamp', 'time') %}) (%kw_with | %word {% kw('without') %}) (%word {% kw('time') %}) (%word {% kw('zone') %})
         {% x => track(x, { name: toStr(x, ' ') }) %}
      | (%word {% anyKw('timestamp', 'time') %}) (lparen int rparen {% get(1) %}) (%kw_with | %word {% kw('without') %}) (%word {% kw('time') %}) (%word {% kw('zone') %})
-        {% x => track(x, { name: `timestamp ${toStr(x[2])} time zone`, config: [unbox(x[1])] }) %}
+        {% x => track(x, { name: `${toStr(x[0])} ${toStr(x[2])} time zone`, config: [unbox(x[1])] }) %}
 
 
 # === Table ref  (ex:  [db.]mytable [as X] )
